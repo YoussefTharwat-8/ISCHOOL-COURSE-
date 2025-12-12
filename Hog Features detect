@@ -1,0 +1,27 @@
+import cv2
+import numpy as np
+
+# Load image
+img = cv2.imread("F1.jpg")
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# Create HOG Descriptor
+hog = cv2.HOGDescriptor()
+ 
+
+# Compute gradients  
+gx = cv2.Sobel(gray, cv2.CV_32F, 1, 0)
+gy = cv2.Sobel(gray, cv2.CV_32F, 0, 1)
+
+# Gradient magnitude
+mag, ang = cv2.cartToPolar(gx, gy)
+
+# Normalize magnitude for display
+mag_norm = cv2.normalize(mag, None, 0, 255, cv2.NORM_MINMAX)
+mag_norm = np.uint8(mag_norm)
+
+cv2.imshow("Original", img)
+cv2.imshow("HOG Gradient Magnitude", mag_norm)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
